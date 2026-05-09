@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrackVision AI | Surface Crack Detection</title>
+    <meta name="description" content="AI-powered concrete surface crack detection for safer building inspection.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkR4j8l9ggpc8X+Ytst4yBo/hH+8FkLg0A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="/static/images/icon.png">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <header class="site-header fade-in">
+        <div class="header-left">
+            <img
+                src="/static/images/icon.png"
+                alt="CrackVision AI logo"
+                class="site-logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+            >
+            <span class="site-logo-fallback" style="display:none;">
+                <i class="fa-solid fa-bolt"></i>
+            </span>
+            <div class="title-wrap">
+                <h1 class="site-name">CrackVision AI</h1>
+                <span class="system-badge"><i class="fa-solid fa-microchip"></i> AI Inspection System</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="hero fade-in">
+            <p class="hero-kicker"><i class="fa-solid fa-industry"></i> Smart Infrastructure Vision</p>
+            <h2 class="hero-title">CrackVision AI</h2>
+            <p class="subtitle">AI Concrete Crack Detection for Safer Infrastructure</p>
+            <p class="hero-desc">
+                AI-powered concrete surface crack detection for safer building inspection.
+                Upload a concrete surface image and get an instant AI prediction with confidence score to support quick
+                and reliable inspection decisions.
+            </p>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <i class="fa-solid fa-building-circle-check"></i>
+                    <h3>Building Inspection</h3>
+                    <p>Detect potential defects on concrete surfaces with precision-focused visual analysis.</p>
+                </article>
+                <article class="feature-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Safety First</h3>
+                    <p>Get early warnings that support proactive maintenance and structural risk reduction.</p>
+                </article>
+                <article class="feature-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI Analysis</h3>
+                    <p>Run deep learning inference in seconds with confidence scoring for decision support.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="detector-card fade-in">
+            <h2><i class="fa-regular fa-image"></i> Upload Surface Image</h2>
+            <form id="predictForm" novalidate>
+                <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload image by dragging or choosing a file">
+                    <input id="fileInput" type="file" name="file" accept="image/*" hidden>
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="drop-title">Drag & drop your concrete image here</p>
+                    <p class="drop-help">or click to choose an image</p>
+                    <button id="chooseBtn" type="button" class="choose-btn">
+                        <i class="fa-solid fa-camera"></i> Choose Image
+                    </button>
+                    <p id="fileName" class="file-name">No image selected</p>
+                </div>
+
+                <div id="previewWrapper" class="preview-wrapper hidden">
+                    <img id="imagePreview" alt="Uploaded image preview">
+                </div>
+
+                <button id="predictBtn" type="submit" class="predict-btn">
+                    <span class="btn-text"><i class="fa-solid fa-bolt"></i> Predict</span>
+                </button>
+            </form>
+
+            <div id="loadingState" class="loading-state hidden">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Analyzing image with AI model...</p>
+            </div>
+
+            <article id="resultCard" class="result-card hidden" aria-live="polite">
+                <div class="result-header">
+                    <i id="resultIcon" class="fa-solid fa-circle-info"></i>
+                    <h3 id="resultTitle">Prediction Result</h3>
+                </div>
+                <p id="confidenceText" class="confidence"></p>
+                <p id="resultReason" class="reason"></p>
+            </article>
+        </section>
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>
